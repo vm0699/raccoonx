@@ -44,6 +44,8 @@ class ProjectMetadata(ProjectSummary):
     current_phase: str
     file_refs: ProjectFileRefs
     cad: ProjectCadState
+    revision_count: int = 0
+    learning_memory_stale: bool = False
 
 
 class ProjectListResponse(BaseModel):

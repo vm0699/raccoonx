@@ -5,6 +5,7 @@ import TemplateCard from "../components/dashboard/TemplateCard";
 import AppShell from "../components/layout/AppShell";
 import TopBar from "../components/layout/TopBar";
 import Card from "../components/ui/Card";
+import AppDiagnosticsPanel from "../components/settings/AppDiagnosticsPanel";
 import { createProject, listProjects } from "../services/projectService";
 import { listTemplates } from "../services/templateService";
 import type { UserProfile } from "../types/auth";
@@ -236,6 +237,8 @@ function DashboardPage({ onOpenProject, user }: DashboardPageProps) {
 
         <StatusCard />
       </section>
+
+      <AppDiagnosticsPanel userId={userId} />
 
       <section className="templates-section">
         <div className="section-heading">

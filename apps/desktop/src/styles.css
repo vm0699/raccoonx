@@ -268,6 +268,59 @@ p {
   line-height: 1.45;
 }
 
+.alert {
+  border-radius: 12px;
+  padding: 12px;
+  line-height: 1.45;
+}
+
+.alert-info {
+  color: #1d4ed8;
+  background: var(--accent-soft);
+  border: 1px solid #dbeafe;
+}
+
+.alert-warning {
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+.alert-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.alert-success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.spinner-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 999px;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .top-bar,
 .workspace-top-bar {
   justify-content: space-between;
@@ -937,7 +990,18 @@ textarea:focus {
   background: #ffffff;
 }
 
-.learning-memory-panel {
+.diagnostics-card,
+.learning-memory-panel,
+.project-health-panel,
+.logs-viewer-panel,
+.project-backup-panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.editable-parameter-panel,
+.revision-history-panel {
   display: grid;
   gap: 14px;
   padding: 18px;
@@ -1007,6 +1071,169 @@ textarea:focus {
 
 .muted-line {
   color: var(--muted);
+}
+
+.editable-parameter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.editable-parameter-field {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--panel-soft);
+}
+
+.editable-parameter-field span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.editable-parameter-field small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.editable-parameter-field input,
+.editable-parameter-field select {
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0 10px;
+  background: #ffffff;
+}
+
+.ai-edit-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.edit-patch-preview {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--panel-soft);
+}
+
+.edit-patch-preview pre {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 0;
+  padding: 10px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.78rem;
+}
+
+.revision-list {
+  display: grid;
+  gap: 10px;
+}
+
+.revision-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.revision-row span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.revision-row strong,
+.revision-row small {
+  display: block;
+}
+
+.revision-row strong {
+  color: var(--text);
+}
+
+.revision-diff-panel {
+  display: grid;
+  gap: 6px;
+  border: 1px dashed #cfd6e2;
+  border-radius: 12px;
+  padding: 10px;
+  color: var(--muted);
+  background: var(--panel-soft);
+}
+
+.setup-checklist,
+.health-check-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.setup-check,
+.health-check {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--panel-soft);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.setup-check strong {
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.setup-check-ok,
+.health-check-ok {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.setup-check-warning,
+.health-check-warning {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.setup-check-error,
+.health-check-broken {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.log-output {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 0;
+  padding: 12px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
 }
 
 .sketch-upload-panel,
@@ -1121,6 +1348,8 @@ textarea:focus {
   .cad-status-grid,
   .learning-status-grid,
   .learning-panel-grid,
+  .editable-parameter-grid,
+  .revision-row,
   .freecad-path-row,
   .image-prompt-meta {
     grid-template-columns: 1fr;

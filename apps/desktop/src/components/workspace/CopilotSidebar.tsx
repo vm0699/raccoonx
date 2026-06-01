@@ -8,6 +8,8 @@ import type { ProjectMetadata, ProjectSummary } from "../../types/project";
 import type { PromptSession } from "../../types/promptSession";
 import type { WorkspaceMode } from "../../App";
 import SketchUploadPanel from "./SketchUploadPanel";
+import AiEditPanel from "./AiEditPanel";
+import type { ExportStatusResponse } from "../../types/export";
 
 const modes = [
   "Generate",
@@ -27,6 +29,8 @@ type CopilotSidebarProps = {
   onImagePromptAccepted: (prompt: string) => void;
   onModeChange: (mode: WorkspaceMode) => void;
   onPromptSaved: (session: PromptSession, message: string) => void;
+  onExportsUpdated: (outputs: ExportStatusResponse["exports"]) => void;
+  onRevisionCreated: () => void;
   project: ProjectMetadata | ProjectSummary;
   templateId: string | null;
   userId: string;
@@ -40,6 +44,8 @@ function CopilotSidebar({
   onImagePromptAccepted,
   onModeChange,
   onPromptSaved,
+  onExportsUpdated,
+  onRevisionCreated,
   project,
   templateId,
   userId,
@@ -103,6 +109,7 @@ function CopilotSidebar({
             <button
               className={
                 (activeMode === "generate" && index === 0) ||
+                (activeMode === "edit" && mode === "Edit") ||
                 (activeMode === "sketch" && mode === "Sketch Convert")
                   ? "mode-button mode-button-active"
                   : "mode-button"
@@ -111,6 +118,8 @@ function CopilotSidebar({
               onClick={() => {
                 if (mode === "Sketch Convert") {
                   onModeChange("sketch");
+                } else if (mode === "Edit") {
+                  onModeChange("edit");
                 } else if (mode === "Generate") {
                   onModeChange("generate");
                 }
@@ -131,6 +140,14 @@ function CopilotSidebar({
               setError(null);
             }}
             onHistory={onHistory}
+            projectId={project.id}
+            userId={userId}
+          />
+        ) : activeMode === "edit" ? (
+          <AiEditPanel
+            onExportsUpdated={onExportsUpdated}
+            onHistory={onHistory}
+            onRevisionCreated={onRevisionCreated}
             projectId={project.id}
             userId={userId}
           />

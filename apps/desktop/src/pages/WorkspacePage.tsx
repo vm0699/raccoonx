@@ -9,6 +9,11 @@ import ProjectHistoryPanel from "../components/workspace/ProjectHistoryPanel";
 import ClarificationForm from "../components/workspace/ClarificationForm";
 import CadGenerationPanel from "../components/workspace/CadGenerationPanel";
 import LearningMemoryPanel from "../components/workspace/LearningMemoryPanel";
+import EditableParameterPanel from "../components/workspace/EditableParameterPanel";
+import RevisionHistoryPanel from "../components/workspace/RevisionHistoryPanel";
+import ProjectHealthPanel from "../components/workspace/ProjectHealthPanel";
+import LogsViewerPanel from "../components/workspace/LogsViewerPanel";
+import ProjectBackupPanel from "../components/workspace/ProjectBackupPanel";
 import {
   generateDesignOptions,
   getDesignOptions,
@@ -64,6 +69,8 @@ function WorkspacePage({
   const [workspaceError, setWorkspaceError] = useState<string | null>(null);
   const [currentPrompt, setCurrentPrompt] = useState(starterPrompt);
   const [activeCopilotMode, setActiveCopilotMode] = useState<WorkspaceMode>(initialMode);
+  const [revisionRefreshKey, setRevisionRefreshKey] = useState(0);
+  const [parameterRefreshKey, setParameterRefreshKey] = useState(0);
 
   useEffect(() => {
     getAllowedOperations()
@@ -156,6 +163,17 @@ function WorkspacePage({
     setExportStatus(response);
   };
 
+  const handleExportsUpdated = (outputs: ExportStatusResponse["exports"]) => {
+    setExportStatus({ project_id: project.id, exports: outputs });
+    setParameterRefreshKey((key) => key + 1);
+    void refreshExportStatus();
+  };
+
+  const handleRevisionCreated = () => {
+    setRevisionRefreshKey((key) => key + 1);
+    setParameterRefreshKey((key) => key + 1);
+  };
+
   return (
     <AppShell variant="workspace">
       <WorkspaceTopBar
@@ -187,15 +205,38 @@ function WorkspacePage({
             <CadGenerationPanel
               exportStatus={exportStatus}
               hasSelectedOption={Boolean(selectedOption)}
-              onGenerated={(outputs) => {
-                setExportStatus({ project_id: project.id, exports: outputs });
-                void refreshExportStatus();
-              }}
+              onGenerated={handleExportsUpdated}
               onHistory={setHistoryMessage}
               projectId={project.id}
               userId={userId}
             />
           ) : null}
+          <EditableParameterPanel
+            onExportsUpdated={handleExportsUpdated}
+            onHistory={setHistoryMessage}
+            onRevisionCreated={handleRevisionCreated}
+            projectId={project.id}
+            refreshKey={parameterRefreshKey}
+            userId={userId}
+          />
+          <RevisionHistoryPanel
+            onExportsUpdated={handleExportsUpdated}
+            onHistory={setHistoryMessage}
+            projectId={project.id}
+            refreshKey={revisionRefreshKey}
+            userId={userId}
+          />
+          <ProjectHealthPanel
+            onHistory={setHistoryMessage}
+            projectId={project.id}
+            userId={userId}
+          />
+          <LogsViewerPanel projectId={project.id} userId={userId} />
+          <ProjectBackupPanel
+            onHistory={setHistoryMessage}
+            projectId={project.id}
+            userId={userId}
+          />
           <LearningMemoryPanel
             onHistory={setHistoryMessage}
             projectId={project.id}
@@ -217,6 +258,8 @@ function WorkspacePage({
           onModeChange={setActiveCopilotMode}
           onPromptSaved={handlePromptSaved}
           onHistory={setHistoryMessage}
+          onExportsUpdated={handleExportsUpdated}
+          onRevisionCreated={handleRevisionCreated}
           project={project}
           templateId={template?.id ?? null}
           userId={userId}

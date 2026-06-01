@@ -27,6 +27,7 @@ export type LearningStatusResponse = {
   has_retrieval_index: boolean;
   has_obsidian_notes: boolean;
   global_datasets_updated: boolean;
+  learning_memory_stale: boolean;
   last_built_at: string | null;
 };
 

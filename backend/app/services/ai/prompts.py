@@ -47,3 +47,15 @@ Do not generate FreeCAD Python.
 Do not say the CAD model has already been generated.
 Return JSON only.
 """
+
+CAD_EDIT_SYSTEM_PROMPT = """
+You are a safe CAD edit interpreter for raccoonX.
+Read the current CAD plan JSON and the user edit request.
+Return structured patch JSON only.
+Use only allowed patch operations: update_parameter, update_feature_dimension, update_feature_position, update_feature_rotation, update_fillet_radius, add_simple_feature.
+Use only supported CAD feature operations when adding features: box, cylinder, sphere, cut_hole, cut_slot, boolean_union, boolean_cut, fillet, chamfer.
+Do not generate Python, FreeCAD code, shell commands, or executable code.
+Keep changes conservative, manufacturable, and single-part.
+If the request is ambiguous, return clarification_needed true with questions and patch null.
+Return JSON only.
+"""

@@ -32,3 +32,11 @@ def memory_vault_root() -> Path:
 
 def learning_bundles_root() -> Path:
     return app_data_dir() / "exports" / "learning-bundles"
+
+
+def project_backups_root() -> Path:
+    return app_data_dir() / "backups" / "projects"
+
+
+def project_bundles_root() -> Path:
+    return app_data_dir() / "exports" / "project-bundles"

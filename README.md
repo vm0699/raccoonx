@@ -32,7 +32,7 @@ LLM response
 
 ## Current Status
 
-Phases 1-10 are complete.
+Phases 1-12 are complete.
 
 - `apps/desktop` for the Tauri + React + TypeScript + Vite app
 - `backend` for the FastAPI service
@@ -48,6 +48,8 @@ Phases 1-10 are complete.
 - CAD plan JSON generation, deterministic FreeCAD script generation, FreeCAD execution, and local FCStd/STEP/STL exports
 - Sketch/image-to-prompt conversion with OpenAI Vision and editable prompt handoff
 - Local learning memory, JSONL training datasets, Obsidian-compatible Markdown vault, retrieval index files, and local learning bundle export
+- Parametric CAD editing, AI edit patch interpretation, safe regeneration, and revision history
+- Diagnostics, project health checks, logs viewer, safe repair, local backups, export bundles, and smoke scripts
 
 Supabase, MongoDB, S3, Razorpay, and PostHog are not implemented yet.
 
@@ -172,6 +174,21 @@ Phase 4 prepares the API contracts needed before AI generation:
 - `GET /learning/training/manifest`
 - `POST /learning/export-bundle`
 - `GET /memory/vault/status`
+- `GET /cad-editing/projects/{project_id}/parameters`
+- `PATCH /cad-editing/projects/{project_id}/parameters`
+- `POST /cad-editing/projects/{project_id}/interpret-edit`
+- `POST /cad-editing/projects/{project_id}/apply-edit`
+- `POST /cad-editing/projects/{project_id}/edit-and-regenerate`
+- `GET /revisions/projects/{project_id}`
+- `GET /revisions/projects/{project_id}/{revision_id}`
+- `POST /revisions/projects/{project_id}/{revision_id}/restore`
+- `GET /diagnostics/app`
+- `GET /project-health/projects/{project_id}`
+- `POST /project-health/projects/{project_id}/repair`
+- `GET /logs/projects/{project_id}`
+- `GET /logs/projects/{project_id}/summary`
+- `POST /backups/projects/{project_id}/create`
+- `POST /backups/projects/{project_id}/export-bundle`
 
 These endpoints save local prompt/session files, validate CAD plan JSON against the MVP operation whitelist, and return explicit placeholders for DFM/export features that are not implemented yet.
 
@@ -287,6 +304,82 @@ app-data/memory-vault/
 
 Open that folder in Obsidian to review generated project notes. CAD binaries remain in project folders and are referenced by relative paths.
 
+## Phase 11 Parametric Editing And Revisions
+
+Phase 11 adds safe post-generation editing.
+
+Manual parameter edits:
+
+```txt
+editable parameters
+-> validated parameter update
+-> revision snapshot
+-> updated cad/plan.json
+-> deterministic script regeneration
+-> FreeCADCmd regeneration
+-> refreshed FCStd/STEP/STL
+```
+
+AI edits:
+
+```txt
+natural language edit
+-> structured CAD plan patch JSON
+-> patch validator
+-> full plan validation
+-> revision snapshot
+-> deterministic regeneration
+```
+
+The app still never executes raw LLM-generated code.
+
+Revision snapshots are stored under:
+
+```txt
+revisions/rev_001/
+  revision.json
+  cad/
+  prompts/
+  logs/
+```
+
+The active latest model remains in `cad/`. Editing or restoring a revision marks learning memory stale so the user can rebuild learning memory for the latest project state.
+
+## Phase 12 Stability And Diagnostics
+
+Phase 12 adds local QA and recovery tools:
+
+- Dashboard setup diagnostics for backend, app-data, OpenAI, FreeCAD, local storage, and learning manifest.
+- Workspace project health checks for missing folders/files, stale learning memory, revision integrity, and CAD export consistency.
+- Safe project repair that recreates missing folders and placeholder logs/memory files without overwriting CAD artifacts.
+- Logs viewer for `generation.log` and `errors.log`.
+- Local project backup and project export bundle creation.
+- Python smoke scripts for backend and project pipeline checks.
+
+Backup/export outputs:
+
+```txt
+app-data/backups/projects/{project_id}/backup_{timestamp}/
+app-data/exports/project-bundles/{project_id}_{timestamp}/
+```
+
+Smoke scripts:
+
+```powershell
+cd backend
+python -m app.scripts.smoke_test_backend
+python -m app.scripts.smoke_test_project_pipeline
+```
+
+### Troubleshooting
+
+- Backend not connected: start FastAPI with `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`.
+- OpenAI missing: add `OPENAI_API_KEY` to local `.env`; diagnostics should show the key as configured after backend restart.
+- FreeCAD missing: set the `FreeCADCmd` path in the workspace CAD generation panel.
+- Broken project: open Project Health and run Repair Safe Issues. Repair will not recreate generated CAD or overwrite existing files.
+- Failed CAD generation/edit: open Logs Viewer, check `errors.log`, fix setup or parameters, and retry.
+- Stale learning memory: rebuild Learning Memory after edits or revision restore.
+
 ## Phase 10 Acceptance Criteria
 
 - Login creates the local test user profile and settings.
@@ -309,6 +402,16 @@ Open that folder in Obsidian to review generated project notes. CAD binaries rem
 - Use This Prompt saves the image prompt into the normal prompt session.
 - Build Learning Memory creates project training examples, retrieval indexes, JSONL datasets, and Obsidian-compatible notes.
 - Export Bundle creates a local bundle under `app-data/exports/learning-bundles/`.
+- Editable parameters load after CAD plan generation.
+- Parameter edits create revision snapshots and can regenerate CAD.
+- AI edits produce structured patches for confirmation before applying.
+- Revision history lists snapshots and supports restore.
+- Edits mark learning memory stale until it is rebuilt.
+- Dashboard diagnostics show setup status.
+- Project health checks and safe repair work from the workspace.
+- Logs viewer reads project generation/error logs.
+- Project backup and export bundle create local copy folders.
+- Smoke scripts run from the backend.
 - CAD allowed operations and STEP/STL placeholder status show in the workspace.
 - Frontend build passes with `npm.cmd run build`.
 - Python backend compiles.
@@ -336,6 +439,8 @@ Open that folder in Obsidian to review generated project notes. CAD binaries rem
 8. STEP/STL export
 9. Sketch-to-prompt
 10. Local learning memory, Obsidian vault, and training dataset export
+11. Parametric editing, AI edit patches, regeneration, and revision history
+12. Stability, diagnostics, project health, logs, backup/export, and smoke tests
 
 ## Future Placeholders
 

@@ -112,8 +112,20 @@ function LearningMemoryPanel({ onHistory, projectId, userId }: LearningMemoryPan
         <span>Training example: {status?.has_training_example ? "Ready" : "Not built"}</span>
         <span>Retrieval index: {status?.has_retrieval_index ? "Ready" : "Not built"}</span>
         <span>Obsidian notes: {status?.has_obsidian_notes ? "Ready" : "Not built"}</span>
-        <span>Global datasets: {status?.global_datasets_updated ? "Updated" : "Not updated"}</span>
+        <span>
+          Global datasets:{" "}
+          {status?.learning_memory_stale
+            ? "Stale"
+            : status?.global_datasets_updated
+              ? "Updated"
+              : "Not updated"}
+        </span>
       </div>
+      {status?.learning_memory_stale ? (
+        <div className="viewer-warning-block">
+          Project changed. Rebuild learning memory to capture the latest revision.
+        </div>
+      ) : null}
       <div className="learning-panel-grid">
         <TrainingDataPanel manifest={manifest} />
         <ObsidianVaultPanel vault={vault} />

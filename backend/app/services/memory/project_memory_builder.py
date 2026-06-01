@@ -27,7 +27,7 @@ class ProjectMemoryBuilder:
         include_global_datasets: bool,
         include_retrieval_index: bool,
     ) -> LearningBuildResponse:
-        self.project_store.get_project(user_id, project_id)
+        project = self.project_store.get_project(user_id, project_id)
         generation_log(user_id, project_id, "Learning memory build started.")
         try:
             example = self.training_builder.build(user_id, project_id)
@@ -48,6 +48,14 @@ class ProjectMemoryBuilder:
             if include_obsidian:
                 outputs.obsidian_project_folder = self.obsidian_exporter.export_project(example)
                 generation_log(user_id, project_id, "Obsidian vault updated.")
+            self.project_store.update_project(
+                user_id,
+                project_id,
+                {
+                    "learning_memory_stale": False,
+                    "revision_count": project.revision_count,
+                },
+            )
             return LearningBuildResponse(status="success", project_id=project_id, outputs=outputs)
         except ApiError:
             raise
@@ -56,7 +64,7 @@ class ProjectMemoryBuilder:
             raise ApiError("LEARNING_BUILD_FAILED", "Unable to build learning memory for project.", 500) from exc
 
     def status(self, user_id: str, project_id: str) -> dict:
-        self.project_store.get_project(user_id, project_id)
+        project = self.project_store.get_project(user_id, project_id)
         project_root = user_projects_root(user_id) / project_id
         training_example = project_root / "memory" / "training_example.json"
         retrieval_index = project_root / "memory" / "retrieval_index.json"
@@ -71,5 +79,6 @@ class ProjectMemoryBuilder:
             "has_retrieval_index": retrieval_index.exists(),
             "has_obsidian_notes": obsidian_summary.exists(),
             "global_datasets_updated": global_manifest.exists(),
+            "learning_memory_stale": project.learning_memory_stale,
             "last_built_at": str(last_built) if last_built else None,
         }

@@ -32,6 +32,7 @@ class LearningStatusResponse(BaseModel):
     has_retrieval_index: bool
     has_obsidian_notes: bool
     global_datasets_updated: bool
+    learning_memory_stale: bool = False
     last_built_at: str | None = None
 
 

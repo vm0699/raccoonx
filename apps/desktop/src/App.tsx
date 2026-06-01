@@ -7,7 +7,7 @@ import type { ProjectMetadata, ProjectSummary } from "./types/project";
 import type { Template } from "./types/template";
 
 type AppView = "login" | "dashboard" | "workspace";
-export type WorkspaceMode = "generate" | "sketch";
+export type WorkspaceMode = "generate" | "sketch" | "edit";
 
 function App() {
   const [view, setView] = useState<AppView>("login");
