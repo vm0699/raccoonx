@@ -1,0 +1,16 @@
+ALLOWED_OPERATIONS = [
+    "box",
+    "cylinder",
+    "sphere",
+    "extrude",
+    "cut_hole",
+    "cut_slot",
+    "boolean_union",
+    "boolean_cut",
+    "fillet",
+    "chamfer",
+    "shell",
+    "mirror",
+    "linear_pattern",
+    "circular_pattern",
+]

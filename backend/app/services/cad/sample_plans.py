@@ -1,0 +1,85 @@
+PHONE_STAND_PLAN = {
+    "project_name": "Phone Stand",
+    "units": "mm",
+    "object_type": "phone_stand",
+    "description": "Desktop phone stand with angled back support, front lip, cable slot, and rounded edges.",
+    "parameters": {
+        "width_mm": 75,
+        "height_mm": 120,
+        "depth_mm": 90,
+        "thickness_mm": 6,
+        "tilt_angle_deg": 15,
+        "corner_radius_mm": 3,
+        "has_cable_slot": True,
+    },
+    "features": [
+        {
+            "type": "box",
+            "name": "base",
+            "dimensions": {"width": 90, "depth": 80, "height": 6},
+            "position": {"x": 0, "y": 0, "z": 3},
+        },
+        {
+            "type": "box",
+            "name": "back_support",
+            "dimensions": {"width": 75, "depth": 6, "height": 120},
+            "position": {"x": 0, "y": 35, "z": 60},
+            "rotation": {"x": 15, "y": 0, "z": 0},
+        },
+        {
+            "type": "box",
+            "name": "front_lip",
+            "dimensions": {"width": 75, "depth": 8, "height": 12},
+            "position": {"x": 0, "y": -30, "z": 12},
+        },
+        {
+            "type": "cut_slot",
+            "name": "charging_cable_slot",
+            "target": "front_lip",
+            "dimensions": {"width": 16, "depth": 10, "height": 14},
+            "position": {"x": 0, "y": -30, "z": 12},
+        },
+        {"type": "fillet", "target": "all_outer_edges", "radius": 3},
+    ],
+    "exports": ["STEP", "STL"],
+}
+
+L_BRACKET_PLAN = {
+    "project_name": "L-Bracket",
+    "units": "mm",
+    "object_type": "l_bracket",
+    "description": "Right angle L-bracket with screw holes and chamfered edges.",
+    "parameters": {"leg_length_mm": 60, "width_mm": 30, "thickness_mm": 5, "hole_diameter_mm": 5},
+    "features": [
+        {
+            "type": "box",
+            "name": "horizontal_plate",
+            "dimensions": {"width": 60, "depth": 30, "height": 5},
+            "position": {"x": 0, "y": 0, "z": 2.5},
+        },
+        {
+            "type": "box",
+            "name": "vertical_plate",
+            "dimensions": {"width": 60, "depth": 5, "height": 60},
+            "position": {"x": 0, "y": 12.5, "z": 30},
+        },
+        {
+            "type": "cut_hole",
+            "name": "horizontal_hole",
+            "target": "horizontal_plate",
+            "dimensions": {"diameter": 5, "height": 12},
+            "position": {"x": 0, "y": 0, "z": 2.5},
+            "axis": "z",
+        },
+        {
+            "type": "cut_hole",
+            "name": "vertical_hole",
+            "target": "vertical_plate",
+            "dimensions": {"diameter": 5, "height": 12},
+            "position": {"x": 0, "y": 12.5, "z": 30},
+            "axis": "y",
+        },
+        {"type": "chamfer", "target": "all_outer_edges", "distance": 1},
+    ],
+    "exports": ["STEP", "STL"],
+}

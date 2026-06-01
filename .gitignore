@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build output
+dist/
+build/
+target/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local app data
+app-data/*
+!app-data/.gitkeep
+
+# Logs and caches
+*.log
+.cache/
+.vite/
+.pytest_cache/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,12 @@
+import type { ReactNode } from "react";
+
+type BadgeProps = {
+  children: ReactNode;
+  tone?: "neutral" | "warning" | "soft";
+};
+
+function Badge({ children, tone = "neutral" }: BadgeProps) {
+  return <span className={`badge badge-${tone}`}>{children}</span>;
+}
+
+export default Badge;
